@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Flujos de uso — Plataforma Tetradimensional&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;body class="bg-slate-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const StepCard = ({ title, bullets = [] }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 min-w-[240px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 className="font-semibold text-sm md:text-base"&gt;{title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{bullets.length &gt; 0 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul className="list-disc pl-5 space-y-1 mt-2 text-xs md:text-sm text-slate-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{bullets.map((b, i) =&gt; &lt;li key={i}&gt;{b}&lt;/li&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const Arrow = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="36" height="24" viewBox="0 0 36 24" className="text-slate-400" aria-hidden="true"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;defs&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path d="M0,0 L0,6 L6,3 z" fill="currentColor" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/marker&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/defs&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="2" y1="12" x2="34" y2="12" stroke="currentColor" strokeWidth="2" markerEnd="url(#arrow)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const FlowRow = ({ title, steps }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section className="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-lg md:text-xl font-semibold"&gt;{title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="w-full overflow-x-auto pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-stretch gap-3 min-w-max"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{steps.map((s, i) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;React.Fragment key={i}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;StepCard title={s.title} bullets={s.bullets} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{i &lt; steps.length - 1 &amp;&amp; &lt;Arrow /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/React.Fragment&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function FlujosUsoGenerales() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pasosGenerales = ["Captacion","Acceso","Onboarding","Instrumento 4D","Academia","Intermediacion","Reportes","Soporte"];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.assert(pasosGenerales.length === 8, "Debe haber 8 pasos en el flujo general");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="min-h-screen w-full bg-slate-50 text-slate-900 p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="max-w-7xl mx-auto space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;header className="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1 className="text-2xl md:text-3xl font-bold"&gt;Flujos de uso — Plataforma Tetradimensional&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p className="text-slate-600 text-sm md:text-base"&gt;General y por rol — Bolivia/LatAm — accesible y mobile first&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FlowRow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title="Captacion de usuarios (Ayuda en Accion)"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>steps={[</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Conversatorios y eventos", bullets: ["Charlas y ferias", "QR para registro", "Invitacion por WhatsApp/correo"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Consentimiento", bullets: ["Politica de datos", "Aceptacion de terminos", "Asignacion de rol"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Pre-onboarding", bullets: ["Video 30s", "Guia de 3 pasos", "Contacto de soporte"] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FlowRow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title="Flujo general de la plataforma"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>steps={[</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Acceso", bullets: ["Sesion u OTP", "Registro por invitacion/codigo", "Seleccion de rol y alcance"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Onboarding", bullets: ["Tour 60s", "Preferencias de idioma y notificaciones", "Checklist inicial"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Instrumento 4D", bullets: ["Inst, TD, EC, HB", "Evidencias con compresion offline", "Barra de progreso"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Academia", bullets: ["Top 3 cursos", "Microcredenciales en wallet", "Evaluaciones breves"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Intermediacion", bullets: ["Vacantes y postulacion", "Kanban del proyecto", "Evaluacion 360"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Reportes", bullets: ["Exportar PDF/Excel", "Quick wins y plan", "Notificaciones"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Soporte", bullets: ["FAQ/WhatsApp", "Tickets", "Encuesta NPS"] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FlowRow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title="Socios ONG (AL-INVEST Verde / AAGIL)"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>steps={[</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Solicitud de acceso", bullets: ["Pide Lider de cadena/educacion/comercializacion", "Detalle de alcance"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Validacion", bullets: ["Alta Direccion aprueba/rechaza", "Scopes por entidad"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Visualizacion", bullets: ["Datos agregados", "Sin datos sensibles"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Reportes", bullets: ["Exportacion con marca de agua", "Auditoria"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Revocacion", bullets: ["Accesos temporales", "Revisiones periodicas"] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FlowRow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title="Academia — Clusters de aprendizaje"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>steps={[</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Cluster 1: No se que no se", bullets: ["Mayormente NO en 4D", "Alfabetizacion basica"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Cluster 2: Se que no se", bullets: ["Nivel basico local", "Buenas practicas iniciales"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Cluster 3: Se que si se", bullets: ["Nivel intermedio nacional", "Estandarizacion"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Cluster 4: Se que ya la implemente", bullets: ["Nivel avanzado nacional", "Mejora continua y mentoring"] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;FlowRow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title="Observatorio ciudadano (publico)"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>steps={[</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Indice municipal 3D", bullets: ["Vista publica sin datos sensibles", "Mapa municipal"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Transparencia", bullets: ["Metodologia resumida", "Fechas de corte"] },</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{ title: "Participacion", bullets: ["Convocatorias", "Historias de caso"] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const root = ReactDOM.createRoot(document.getElementById("root"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>root.render(&lt;FlujosUsoGenerales /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
